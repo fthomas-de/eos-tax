@@ -11,15 +11,13 @@ one section), not at session start.
 
 ## State
 
-- Version: `0.4.30`, 2026-11-19 (GM Transactions shows a CEO whole
-  accounts).
-- Not deployed yet: none - the user updates the eos apps in production
-  directly (2026-11-26).
-- Working tree: `docs/AUDIT.md` is deleted on purpose (the user,
-  2026-11-26), not committed yet. Its findings TAX-01 to TAX-09 are all
-  implemented (0.4.21, see `CHANGELOG.md`); the decisions are in
-  `docs/DECISIONS.md`.
-- 875 tests (860 without the `translations` tag), green at the 0.4.30
+- Version: `0.4.31`, 2026-11-26 (403 for missing permissions, read API
+  `eos_tax.api`).
+- Not deployed yet: 0.4.31 - no migration, no static file, no Celery
+  change; restart the web workers. Deploy it before an eos-auth-monitor
+  version that imports `eos_tax.api`. The user updates the eos apps in
+  production directly after a push.
+- 879 tests (864 without the `translations` tag), green at the 0.4.31
   commit. All seven catalogues complete.
 - What the app does today: it calculates each Corporation's monthly PvE tax
   for the configured alliances from the wallet journals corptools collects,
@@ -61,10 +59,9 @@ with `run_update_alliance`; the lists are as fresh as its last run
 
 - **eos-auth-monitor still builds the whole GM page**: its
   `sources.gm_transactions.character_ids()` calls `get_gm_page` on every
-  page view. eos-tax now offers `eos_tax.api.gm_x_character_ids(*,
-  corporation_id=None)` (unreleased, 2026-11-26); eos-auth-monitor is
-  switching to it in its own session. Release eos-tax first: an older
-  eos-tax in production has no `eos_tax.api`.
+  page view. eos-tax offers `eos_tax.api.gm_x_character_ids(*,
+  corporation_id=None)` since 0.4.31; eos-auth-monitor is switching to it
+  in its own session (2026-11-26). An older eos-tax has no `eos_tax.api`.
 - Known limit: the stored bots lists take names, mains and ages when the job
   runs. A character moved to another main shows under the old one until
   the next run of that month; past months are recomputed only after a
