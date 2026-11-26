@@ -52,7 +52,7 @@ class TestSettingsAccess(EosTaxTestCase):
 
         response = self.client.get(reverse("eos_tax:settings"))
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_show_admin_view_the_settings_read_only(self):
         """An auditor reads every figure, so the configuration behind them as
@@ -552,7 +552,7 @@ class TestSettingsRecalculate(EosTaxTestCase):
 
         response = self.post(corp_id="all", month="9", year="2026")
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_refuse_admin_view_without_manage_settings(self):
         self.client.force_login(

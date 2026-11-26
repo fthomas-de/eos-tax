@@ -3,7 +3,8 @@
 Alliance PvE tax tracking for Alliance Auth 5.2, reading the corporation
 wallet journals that corptools collects. `README.md` says what the app does;
 this file says how to work on it; `docs/HANDOVER.md` says where the work
-currently stands.
+currently stands; `docs/DECISIONS.md` holds the user's lasting decisions -
+read it only when a task touches them (`grep` or one section).
 
 ## Where things are
 
@@ -44,6 +45,15 @@ eos-test eos_tax --fresh          # rebuild the test database first
 
 It lives in `~/bin`, not in this repo - personal tooling for whichever
 environment is running it, not part of the app.
+
+- `eos-test` always exits 0 (it ends in a `grep`): look for `FAILED (` and
+  the test name, never the exit code. Grep for `^Ran|^OK|^FAILED`, not
+  `tail` - stderr and stdout interleave and the result line falls out.
+- It takes one test label per call, and it runs under `bash -l`.
+- `test_aa_dev` is shared with other sessions: run with
+  `EOS_TEST_DB=<own name>` while another may test.
+- Editing `~/bin/eos-test` through `\\wsl.localhost` drops its execute bit
+  - `chmod +x` afterwards.
 
 `eos-test` keeps the test database between runs (`--keepdb`). Building it
 runs every migration of the instance on MySQL - 70 to 100 seconds, against
@@ -184,11 +194,140 @@ touched **at a commit** - see below. Everything else stays English.
 - xgettext reads the source, it does not run it, and it does not descend into
   an f-string interpolation. Bind a translated unit to a local before building
   the string, or it never reaches a catalogue.
+- `makemessages` and `compilemessages` run from `eos_tax/`, through the
+  instance's `manage.py` by path, with the locales named (`-a` does
+  nothing): `~/aa-dev/venv/bin/python ~/aa-dev/working/myauth/manage.py
+  makemessages -l de -l es -l fr_FR -l it_IT -l ko_KR -l ru -l zh_Hans`.
+  A removed string turns into `#~` in all seven.
+- A `%` in a translatable text breaks every catalogue ("0% ingame" reads as
+  `% i`): write "without ingame tax" or "zero percent".
+- A `msgctxt` entry needs the context in the catalogue test: `read_po` keys
+  it `context\x04msgid`.
 - `makemessages` without extra flags. `--no-location` strips every `#:`
   line-number comment from all seven catalogues at once - a diff of ~2000 lines
   for a one-string change, and it did not shrink again on the next plain run
   because the flag is not sticky. If that happens, `git checkout` the `.po`
   files and rerun without it.
+
+## Traps
+
+Shell and tools:
+
+- From Git Bash, `/home/...` paths handed to `wsl.exe` get mangled
+  (`C:/Program Files/Git/home/...`): use PowerShell or
+  `MSYS_NO_PATHCONV=1`. A Git Bash command that reads stdin hangs until the
+  timeout - feed `< /dev/null` to test runs started from scripts.
+- The Bash tool's `python3` is the Windows Store stub; anything that needs
+  Django runs in WSL.
+- `pkill -f`/`pgrep -f` inside `wsl.exe ... bash -lc '...'` match their own
+  command line and kill that shell: kill by PID or from a script file.
+- The Edit tool refuses a file seen only through `grep`/`sed` in Bash: Read
+  a few lines of it first, or every edit of the batch fails.
+- `gm-transactions.html` and `tests/test_gm_transactions.py` are stored
+  with CRLF line endings (`base.html` and `views.py` with LF). The Edit tool
+  through `\\wsl.localhost` and a patch script's `read_text`/`write_text`
+  write them back as LF: check `git diff --stat`; `sed -i 's/$/\r/' <file>`
+  restores.
+- `/commit` and `/push` are typed by the user; Claude cannot start them.
+- Someone else may migrate and start Celery meanwhile: check
+  `showmigrations` before migrating, and leave another's worker alone.
+
+Alliance Auth, corptools, ESI, Celery:
+
+- Alliance Auth wraps every app url in `main_character_required`
+  (`allianceauth/urls.py`); only the menu hook runs without a main, hence
+  the guard in `payments.main_corporation_ids`.
+- corptools' `CorporationHistory` always has an `EveCharacter` (it hangs off
+  `CharacterAudit`): a fallback for "history without a character" is dead
+  code.
+- Saving an esi `Token` moves the character's ownership to the token's user
+  (Alliance Auth's signal): use an unsaved stand-in where ownership is what
+  a test is about.
+- `UiCharacter.character_id` is the `EveCharacter` pk, not the EVE id -
+  compare with `character__character_id`.
+- AA's `open_api_provider` only knows its own operations; any other ESI call
+  goes through `eos_tax.providers.esi` with the operation added to its
+  `operations`.
+- Celery task arguments are a contract with the running worker: a new task
+  or keyword fails in a worker started before the change - restart it.
+- Other apps read this one through `eos_tax/api.py`, a stable contract.
+  eos-auth-monitor still imports `FLAGGED_PARTY`, `get_gm_page` and
+  `get_stored_gm_report` from `eos_tax.db.gm_transactions` until it
+  switches, checks `admin_view`, `gm_bots_access` and `basic_access`, and
+  links GM Transactions with `?search="<main>"`: changing those breaks it.
+  `gm_x_character_ids` and the page share the CEO scope (`_ceo_scope`) so
+  they cannot drift apart.
+
+Code:
+
+- `payments._corporation_at` bisects with a float sentinel `(moment, inf)`:
+  its periods must be `(start, corporation_id)` pairs; a name as second
+  element raises a TypeError when two records start in the same second.
+- A ModelForm writes the posted values into its instance at `is_valid()`:
+  the settings fingerprint is taken before the form is built, or a changed
+  threshold never recomputes anything.
+- A DataTables `columns` option of another length than the header breaks
+  the table: a new column on GM Transactions needs its entry in
+  `gm-transactions.js` (`test_script_should_describe_every_column`).
+
+Tests:
+
+- The bots and GM views need stored lists: `EosTaxTestCase` patches
+  `run_update_bot_reports.delay` and `run_update_gm_report.delay` to run in
+  place, and `get_affiliations` to answer nobody. A test of the waiting
+  state patches `delay` away and must `cache.clear()` in its cleanup - a
+  lock left in the shared locmem cache shows "being calculated" to every
+  later test. Feed a hand-made reading with `mock.patch.dict` on
+  `eos_tax.db.bot_store.READINGS`.
+- Every bots or GM page visit registers a progress run: a test counting
+  `progress.get_runs()` clears the cache first, as `ProgressTestCase` does.
+- `overdue_jobs` reads unpaid `MonthlyTax` rows: a test counting what
+  `run_update_alliance` queues must not leave an unpaid row of an earlier
+  month lying around.
+- The overview shows outstanding rows only by default: a test about a row's
+  markup requests `{"show": "all"}`.
+- Static files are hashed in tests (`sri_static`): assert
+  `"eos_tax/js/progress."`, never `progress.js`, and run `collectstatic`
+  before a test that renders a new script.
+- Script tests find the first match in the whole file: a new helper above
+  the page start can trip the string-order tests - search from
+  `DOMContentLoaded` on.
+- A markup change reaches tests in other modules: grep the tests for the
+  old markup.
+- `TestGmCeo`'s `audit()` helper moves `corporation_id` only, not
+  `corporation_name`.
+- Make users once in `setUp`: `create_user` per login fails on the second
+  call.
+
+Sabotage checks:
+
+- The guarded case must exist, or the test passes against the sabotage: a
+  menu badge test needs a due row, a red-row test needs the character on
+  that tab (`test_bots_gm.py` lowers thresholds for it).
+- Sabotages run together can hide each other: run one whose test depends on
+  another guard on its own. A fix with two guards needs a sabotage of both
+  at once. A sabotage that does not compile proves nothing.
+
+## Looking at a page without logging in
+
+The dev server wants EVE SSO, which cannot be automated. Render the page with
+the Django test client (`force_login`) or, for hand-made rows, `render()` in
+a script fed to `manage.py shell` (`RequestFactory`, `SessionStore()`,
+`FallbackStorage`); write it to a scratch file, symlink `static` to
+`/var/www/myauth/static` next to it and serve the folder with
+`python3 -m http.server` from WSL. Writes nothing to `aa_dev`.
+
+- Strip `integrity` and `crossorigin`: Subresource Integrity fails silently
+  for a cross-origin script.
+- Append `?v=<timestamp>` to the app's own script URLs (dev static files are
+  not hashed), or the browser serves the old version.
+- Log in a seeded user with a main, e.g. `kaskade`; the superuser
+  `allianceserver` has none and 302s to `/dashboard/`. The app is mounted
+  at `/eos_tax/`.
+- The bots tabs and GM Transactions need stored lists: run
+  `store_bot_reports(year, month)` / `store_gm_report()` first.
+- The browser pane opens a `file://` page only as a static snapshot - no
+  script runs there.
 
 ## Committing
 

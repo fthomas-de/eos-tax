@@ -168,7 +168,7 @@ class TestStatisticsAccess(EosTaxTestCase):
 
         response = self.client.get(reverse("eos_tax:statistics"))
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_reject_basic_access_on_the_data_endpoint(self):
         self.client.force_login(
@@ -177,7 +177,7 @@ class TestStatisticsAccess(EosTaxTestCase):
 
         response = self.client.get(reverse("eos_tax:statistics_data"), {"year": YEAR})
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_allow_admin_view(self):
         self.client.force_login(

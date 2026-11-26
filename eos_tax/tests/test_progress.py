@@ -271,7 +271,7 @@ class TestEndpoints(ProgressTestCase):
 
         response = self.client.get(reverse("eos_tax:progress"))
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_dismiss_a_finished_run(self):
         run_id = self.finished_run()

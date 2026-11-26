@@ -838,14 +838,14 @@ class TestBotSignalView(EosTaxTestCase):
 
         self.assertEqual(response.status_code, 404)
 
-    def test_should_redirect_without_admin_view(self):
+    def test_should_refuse_without_admin_view(self):
         self.client.force_login(
             create_user("member", 94100003, BRAVO_CORP_ID, "Bravo Corp", ["basic_access"])
         )
 
         response = self.client.get(reverse("eos_tax:bot_signal", args=["runs"]))
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_reflect_the_selected_month(self):
         add_entries(self.divisions[BRAVO_CORP_ID], RATTER_ID, 1, (0,), entries=6)

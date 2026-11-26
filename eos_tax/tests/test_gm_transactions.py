@@ -24,6 +24,7 @@ from eos_tax.db.gm_transactions import (
     sides,
     store_gm_report,
 )
+from eos_tax import api
 from eos_tax.models import GM_NOTE_LENGTH, GmNote, GmReport
 from eos_tax.tasks import GM_REPORT_LOCK, run_update_gm_report
 from eos_tax.tests.base import EosTaxTestCase, read_static, table_body
@@ -584,11 +585,11 @@ class TestGmView(GmTestCase):
     def tearDown(self):
         cache.clear()
 
-    def test_should_redirect_without_any_permission(self):
+    def test_should_refuse_without_any_permission(self):
         user = create_user("nobody", 2100000197, BRAVO_CORP_ID, "Bravo Corp")
         self.client.force_login(user)
 
-        self.assertEqual(self.client.get(self.url).status_code, 302)
+        self.assertEqual(self.client.get(self.url).status_code, 403)
 
     def test_should_show_admin_view_every_corporation(self):
         """basic_access beside admin_view must not narrow the page to the
@@ -1085,14 +1086,14 @@ class TestGmCeo(GmTestCase):
 
     def test_should_offer_no_recalculate_button_the_endpoint_refuses(self):
         """manage_settings beside basic_access alone: the endpoint wants read
-        access as well, so the button would only meet a login redirect."""
+        access as well, so the button would only meet a 403."""
         ceo = create_user("ceo-settings", 2100000197, ALPHA_CORP_ID, "Alpha Corp",
                           ["basic_access", "manage_settings"])
         self.client.force_login(ceo)
         recalculate_url = reverse("eos_tax:gm_transactions_recalculate")
 
         self.assertNotContains(self.client.get(self.url), recalculate_url)
-        self.assertEqual(self.client.post(recalculate_url).status_code, 302)
+        self.assertEqual(self.client.post(recalculate_url).status_code, 403)
 
     def test_should_refuse_a_note_or_tick_from_the_ceo(self):
         self.client.force_login(self.ceo)
@@ -1103,6 +1104,54 @@ class TestGmCeo(GmTestCase):
         self.assertEqual(self.client.post(reverse("eos_tax:gm_transactions_cleared"),
                                           {**row, "cleared": "1"}).status_code, 403)
         self.assertFalse(GmNote.objects.exists())
+
+    def test_should_give_other_apps_the_gm_x_characters_the_ceo_sees(self):
+        """eos_tax.api with corporation_id: the CEO's GM X rows as the page
+        lists them - a visitor's whole account in, a stranger in Bravo out."""
+        visitor = create_user("visitor", 2100000201, BRAVO_CORP_ID, "Bravo Corp")
+        create_alt(visitor, 2100000202, "Visitor Alt", ALPHA_CORP_ID, "Alpha Corp")
+        main = self.audit(2100000201, BRAVO_CORP_ID, "50.00", "visitor character")
+        add_wallet_entry(main, "GM [2] issued transaction between visitor character and GM X",
+                         Decimal("-3"), _at(4))
+        stranger = self.audit(STRANGER_ID, BRAVO_CORP_ID, "5.00", "Stranger")
+        add_wallet_entry(stranger, "GM [6] issued transaction between Stranger and GM X",
+                         Decimal("-9"), _at(5))
+
+        flagged = {row["character_id"] for row in self.ceo_page()["rows"]
+                   if row["counterparty"] == FLAGGED_PARTY}
+
+        self.assertEqual(flagged, {GM_ID, 2100000201})
+        self.assertEqual(api.gm_x_character_ids(corporation_id=ALPHA_CORP_ID), flagged)
+        self.assertIn(STRANGER_ID, api.gm_x_character_ids())
+
+
+class TestReadApi(GmTestCase):
+    """eos_tax.api for eos-auth-monitor: the page's GM X rows, without the page."""
+
+    def test_should_name_the_characters_the_page_lists_with_gm_x(self):
+        add_wallet_entry(self.gm, GM_TEXT, Decimal("-1"), _at(3))
+        banker = add_character_audit(BROKE_ID, True, name="Hydra head4")
+        add_wallet_entry(banker, BANK_TEXT, Decimal("-2"), _at(4))
+        broke = add_character_audit(DEEPER_ID, True, name="Broke Pilot")
+        broke.balance = Decimal("-10.00")
+        broke.save()
+
+        flagged = {row["character_id"] for row in self.page()["rows"]
+                   if row["counterparty"] == FLAGGED_PARTY}
+
+        self.assertEqual(flagged, {GM_ID})
+        self.assertEqual(api.gm_x_character_ids(), flagged)
+
+    def test_should_take_the_character_when_the_gm_stands_first(self):
+        """A GM taking ISK back books "between GM X and <character>"."""
+        add_wallet_entry(self.gm, "GM [1] issued transaction between GM X and Mr Vaseline",
+                         Decimal("2"), _at(4))
+        store_gm_report()
+
+        self.assertEqual(api.gm_x_character_ids(), {GM_ID})
+
+    def test_should_be_empty_before_the_first_run(self):
+        self.assertEqual(api.gm_x_character_ids(), set())
 
 
 class TestFlaggedParty(EosTaxTestCase):

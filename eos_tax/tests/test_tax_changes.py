@@ -502,7 +502,7 @@ class TestTaxChangePages(TaxChangeTestCase):
         )
         response = self.client.get(reverse("eos_tax:tax_changes"))
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_reject_basic_access_on_the_detail_view(self):
         """Reaching the curve by its url must need the same permission."""
@@ -513,7 +513,7 @@ class TestTaxChangePages(TaxChangeTestCase):
             reverse("eos_tax:tax_change_detail", args=[CORP_ID])
         )
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_link_to_the_detail_view(self):
         response = self.as_admin(reverse("eos_tax:tax_changes"), year=YEAR)

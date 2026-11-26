@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.31] - 2026-11-26
+
+### Added
+
+- A read API for other apps, `eos_tax.api.gm_x_character_ids(*,
+  corporation_id=None)`: the characters GM Transactions lists with the
+  counterparty GM X, optionally only those a Corporation's CEO sees there.
+  eos-auth-monitor built the whole GM page on every page view to take just
+  these IDs - balances, logins, mains, histories and notes it threw away.
+  The API reads the stored report and, for a CEO, the same scope the page
+  applies, which both now share.
+
+### Changed
+
+- A logged-in user without the permission a page needs gets a 403, no
+  longer the login page. The redirect sent someone who was logged in
+  already back to a login that could only bring them here again, with no
+  word of what was missing; a fetched endpoint swapped the login page into
+  its answer. Only the settings write, the notes and the Recalculate
+  buttons answered 403 before. eos-auth-monitor answers the same way, so
+  the eos apps now agree. An anonymous visitor is still sent to the login,
+  and a user without a main to the dashboard by Alliance Auth.
+
 ## [0.4.30] - 2026-11-19
 
 ### Changed

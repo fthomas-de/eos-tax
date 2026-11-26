@@ -82,14 +82,17 @@ BOTS_GM_READ = ("eos_tax.admin_view", "eos_tax.gm_bots_access")
 BOTS_GM_WRITE = ("eos_tax.manage_settings", "eos_tax.gm_bots_access")
 
 
-def any_permission_required(perms, raise_exception=False):
-    """permission_required with one of perms instead of all of them."""
+def any_permission_required(perms):
+    """permission_required with one of perms instead of all of them.
+
+    A logged-in user without any gets a 403, not the login page - the same in
+    every eos app, the user's choice. login_required above it still sends an
+    anonymous visitor to the login.
+    """
     def check(user):
         if any(user.has_perm(perm) for perm in perms):
             return True
-        if raise_exception:
-            raise PermissionDenied
-        return False
+        raise PermissionDenied
 
     return user_passes_test(check)
 
@@ -150,7 +153,7 @@ def index(request):
 
 
 @login_required
-@permission_required("eos_tax.admin_view")
+@permission_required("eos_tax.admin_view", raise_exception=True)
 def statistics(request):
     years = get_statistics_years()
     context = {
@@ -178,7 +181,7 @@ def statistics(request):
 
 
 @login_required
-@permission_required("eos_tax.admin_view")
+@permission_required("eos_tax.admin_view", raise_exception=True)
 def statistics_data(request):
     """Series for one year, refetched by the chart whenever a filter changes."""
     try:
@@ -221,7 +224,7 @@ def _selected_year(request):
 
 
 @login_required
-@permission_required("eos_tax.admin_view")
+@permission_required("eos_tax.admin_view", raise_exception=True)
 def tax_changes(request):
     """Corporations whose ingame tax rate moved during the year."""
     year = _selected_year(request)
@@ -278,8 +281,7 @@ def gm_transactions(request):
 
 @login_required
 @any_permission_required(BOTS_GM_READ)
-# a 403, not the login redirect: fetched by a script, like settings_recalculate
-@any_permission_required(BOTS_GM_WRITE, raise_exception=True)
+@any_permission_required(BOTS_GM_WRITE)
 @require_POST
 def gm_transactions_recalculate(request):
     """Queues the GM job alone, not the tax run it normally comes with.
@@ -291,9 +293,8 @@ def gm_transactions_recalculate(request):
 
 
 @login_required
-# a 403, not the login redirect: fetched by gm-transactions.js. Read access
-# alone - whoever reads the page may annotate it, the user's choice
-@any_permission_required(BOTS_GM_READ, raise_exception=True)
+# read access alone - whoever reads the page may annotate it, the user's choice
+@any_permission_required(BOTS_GM_READ)
 @require_POST
 def gm_transactions_note(request):
     """Stores the note of one row; answers {"text": <as stored>}."""
@@ -313,7 +314,7 @@ def gm_transactions_note(request):
 
 @login_required
 # the same access as the note it depends on
-@any_permission_required(BOTS_GM_READ, raise_exception=True)
+@any_permission_required(BOTS_GM_READ)
 @require_POST
 def gm_transactions_cleared(request):
     """Ticks one row off as cleared ("cleared" = "1") or takes the tick
@@ -335,7 +336,7 @@ def gm_transactions_cleared(request):
 
 
 @login_required
-@permission_required("eos_tax.admin_view")
+@permission_required("eos_tax.admin_view", raise_exception=True)
 def tax_change_detail(request, corp_id):
     """The daily curve behind one corporation."""
     year = _selected_year(request)
@@ -371,7 +372,7 @@ BOT_FIELD_PREFIX = "bot_"
 
 
 @login_required
-@permission_required("eos_tax.admin_view")
+@permission_required("eos_tax.admin_view", raise_exception=True)
 def settings(request):
     config = get_config()
     schedule = TaxRate.objects.all()
@@ -490,9 +491,7 @@ def _breakdown_for_display(breakdown):
 
 
 @login_required
-@permission_required("eos_tax.admin_view")
-# a 403 rather than the login redirect of the pages: this is fetched by a
-# script, which would otherwise swap the login page into the result
+@permission_required("eos_tax.admin_view", raise_exception=True)
 @permission_required("eos_tax.manage_settings", raise_exception=True)
 @require_POST
 def settings_recalculate(request):
@@ -593,7 +592,7 @@ def progress_state(request):
 @login_required
 @any_permission_required(BOTS_GM_READ)
 # taking a run off hides it from every admin, so it is a write as well
-@any_permission_required(BOTS_GM_WRITE, raise_exception=True)
+@any_permission_required(BOTS_GM_WRITE)
 @require_POST
 def progress_dismiss(request, run_id):
     """Takes a finished run off the bar - for every admin, not only this one."""
@@ -737,7 +736,7 @@ def bots(request):
 
 @login_required
 @any_permission_required(BOTS_GM_READ)
-@any_permission_required(BOTS_GM_WRITE, raise_exception=True)
+@any_permission_required(BOTS_GM_WRITE)
 @require_POST
 def bots_recalculate(request):
     """Queues the bots job of one month alone - see
@@ -797,7 +796,7 @@ def ui_character_add(request, token):
 
 
 @login_required
-@any_permission_required(BOTS_GM_READ, raise_exception=True)
+@any_permission_required(BOTS_GM_READ)
 @require_POST
 def ui_character_select(request):
     """The dropdown of the bots page; empty clears the choice."""
@@ -826,7 +825,7 @@ def ui_character_select(request):
 
 
 @login_required
-@any_permission_required(BOTS_GM_READ, raise_exception=True)
+@any_permission_required(BOTS_GM_READ)
 @require_POST
 def open_window(request, character_id):
     """Opens the information window of character_id in the reader's EVE

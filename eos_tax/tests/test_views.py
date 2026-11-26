@@ -53,13 +53,13 @@ class TestIndexAccess(EosTaxTestCase):
         self.assertEqual(response.status_code, 302)
         self.assertIn("dashboard", response["Location"])
 
-    def test_should_redirect_user_without_permission(self):
+    def test_should_refuse_user_without_permission(self):
         user = create_user("noperm", 91000003, BRAVO_CORP_ID, "Bravo Corp")
         self.client.force_login(user)
 
         response = self.client.get(reverse("eos_tax:index"))
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_grant_access_with_basic_access(self):
         user = create_user(

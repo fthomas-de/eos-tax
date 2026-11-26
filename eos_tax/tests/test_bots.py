@@ -457,7 +457,7 @@ class TestBotsPage(EosTaxTestCase):
 
         response = self.client.get(reverse("eos_tax:bots"))
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_render_for_admin_view(self):
         self.client.force_login(

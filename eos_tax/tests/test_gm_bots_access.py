@@ -72,8 +72,7 @@ class TestPages(GmBotsTestCase):
             with self.subTest(page=name):
                 response = self.client.get(reverse(f"eos_tax:{name}", args=args))
 
-                self.assertEqual(response.status_code, 302)
-                self.assertIn("login", response["Location"])
+                self.assertEqual(response.status_code, 403)
 
     def test_should_send_the_overview_on_to_the_bots(self):
         """The menu entry points at the overview, which they may not see."""
@@ -90,8 +89,7 @@ class TestPages(GmBotsTestCase):
             with self.subTest(page=name):
                 response = self.client.get(reverse(f"eos_tax:{name}"))
 
-                self.assertEqual(response.status_code, 302)
-                self.assertIn("login", response["Location"])
+                self.assertEqual(response.status_code, 403)
 
 
 class TestNavigation(GmBotsTestCase):

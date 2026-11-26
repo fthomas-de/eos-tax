@@ -154,7 +154,7 @@ class TestCharacterDetailPage(EosTaxTestCase):
     def test_should_reject_basic_access(self):
         response = self.detail_page(user_permissions=("basic_access",))
 
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
 
     def test_should_render_the_matrix(self):
         response = self.detail_page()

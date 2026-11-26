@@ -502,6 +502,65 @@ def account_character_ids(character_id):
     return set(owners) | {character_id}
 
 
+def _ceo_scope(corporation_id, periods):
+    """What the CEO of corporation_id sees on GM Transactions, for the page
+    and the read API alike: members, the characters whose data of today it
+    sees, and own(character_id, transaction=None), whether a row is its.
+
+    periods: _corporation_periods of the characters with a transaction.
+    """
+    # whole accounts, the user's choice: every character of anyone with a
+    # character in the Corporation now - a member's alt elsewhere, and a
+    # visitor's main and other alts - with all their bookings and wallets.
+    # A character nobody registered stands for itself
+    members = set(
+        CharacterOwnership.objects.filter(
+            user__character_ownerships__character__corporation_id=corporation_id
+        ).values_list("character__character_id", flat=True)
+    ) | set(
+        EveCharacter.objects.filter(corporation_id=corporation_id)
+        .values_list("character_id", flat=True)
+    )
+
+    def own(character_id, transaction=None):
+        if character_id in members:
+            return True
+        # an account that left altogether still booked this one with us
+        return bool(transaction) and _corporation_at(
+            periods.get(character_id), transaction["date"]
+        ) == corporation_id
+
+    return members, own
+
+
+def gm_x_character_ids(corporation_id=None):
+    """The characters GM Transactions lists with the counterparty
+    FLAGGED_PARTY - its rows with the "GM X" box ticked - without building
+    the page. Exposed to other apps as eos_tax.api.
+
+    corporation_id: only the rows that Corporation's CEO sees there.
+    Empty before the job's first run.
+    """
+    stored = get_stored_gm_report()
+    if stored is None:
+        return set()
+
+    transactions = stored["transactions"]
+    # read off every transaction, as the page does, so both take the same side
+    player_names = _player_names(transactions)
+    flagged = [
+        row for row in transactions
+        if sides(row["description"], player_names)[1] == FLAGGED_PARTY
+    ]
+
+    if corporation_id is not None:
+        periods, _names = _corporation_periods({row["character_id"] for row in flagged})
+        _members, own = _ceo_scope(corporation_id, periods)
+        flagged = [row for row in flagged if own(row["character_id"], row)]
+
+    return {row["character_id"] for row in flagged}
+
+
 def get_gm_page(stored, character_ids=None, corporation_id=None):
     """One row per GM transaction, and one per character below zero without one.
 
@@ -571,27 +630,7 @@ def get_gm_page(stored, character_ids=None, corporation_id=None):
         )
 
     if corporation_id is not None:
-        # whole accounts, the user's choice: every character of anyone with a
-        # character in the Corporation now - a member's alt elsewhere, and a
-        # visitor's main and other alts - with all their bookings and wallets.
-        # A character nobody registered stands for itself
-        members = set(
-            CharacterOwnership.objects.filter(
-                user__character_ownerships__character__corporation_id=corporation_id
-            ).values_list("character__character_id", flat=True)
-        ) | set(
-            EveCharacter.objects.filter(corporation_id=corporation_id)
-            .values_list("character_id", flat=True)
-        )
-
-        def own(character_id, transaction=None):
-            if character_id in members:
-                return True
-            # an account that left altogether still booked this one with us
-            return bool(transaction) and _corporation_at(
-                periods.get(character_id), transaction["date"]
-            ) == corporation_id
-
+        members, own = _ceo_scope(corporation_id, periods)
         transactions = [row for row in transactions if own(row["character_id"], row)]
         negative_only = {eve_id for eve_id in negative_only if own(eve_id)}
         # an account that left keeps the booking made with us, not its wallet,
