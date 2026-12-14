@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.32] - 2026-12-14
+
+### Changed
+
+- The "Last login" column of the Possibly banned tab shows the days since
+  in brackets after the date, as GM Transactions already does. The tab
+  is about how long a character has been gone, and the bare date left
+  that sum to the reader. The column still sorts by the moment itself.
+
 ## [0.4.31] - 2026-11-26
 
 ### Added

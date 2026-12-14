@@ -71,6 +71,7 @@ def get_possibly_banned(min_days: int):
             "months": [],
         }).update(gm=True, gm_month=gm_month)
 
+    today = timezone.now().date()
     cutoff = timezone.now() - timedelta(days=min_days)
     logins = dict(
         CharacterAudit.objects.filter(
@@ -91,6 +92,8 @@ def get_possibly_banned(min_days: int):
             {
                 **flagged[character_id],
                 "last_login": login,
+                # counted in days of EVE time, as on GM Transactions
+                "login_days": (today - login.date()).days,
                 "character_name": flagged[character_id]["character_name"]
                 or characters.get(character_id, ("",))[0],
                 "corporation_name": characters.get(

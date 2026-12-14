@@ -7,14 +7,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eos_tax\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 14:42+0000\n"
+"POT-Creation-Date: 2026-12-14 11:08+0000\n"
 "Language: it-IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: auth_hooks.py:19 templates/eos_tax/base.html:5
+#: auth_hooks.py:18 templates/eos_tax/base.html:5
 #: templates/eos_tax/base.html:61
 msgid "Alliance PvE Tax"
 msgstr "Alliance PvE Tax"
@@ -629,26 +629,26 @@ msgstr ""
 msgid "Overview"
 msgstr "Panoramica"
 
-#: templates/eos_tax/base.html:17 views.py:159
+#: templates/eos_tax/base.html:17 views.py:160
 msgid "Statistics"
 msgstr "Statistiche"
 
-#: templates/eos_tax/base.html:24 views.py:704
+#: templates/eos_tax/base.html:24 views.py:701
 msgid "Bots"
 msgstr "Bots"
 
-#: templates/eos_tax/base.html:30 views.py:233
+#: templates/eos_tax/base.html:30 views.py:234
 msgid "Corp Tax Changes"
 msgstr "Corp Tax Changes"
 
 #: templates/eos_tax/base.html:37
 #: templates/eos_tax/partials/bot-gm-detail.html:6
 #: templates/eos_tax/partials/bot-tabs.html:38
-#: templates/eos_tax/partials/progress.html:16 views.py:265
+#: templates/eos_tax/partials/progress.html:16 views.py:266
 msgid "GM Transactions"
 msgstr "Transazioni GM"
 
-#: templates/eos_tax/base.html:43 views.py:439
+#: templates/eos_tax/base.html:43 views.py:438
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -995,6 +995,7 @@ msgid "Description"
 msgstr "Descrizione"
 
 #: templates/eos_tax/gm-transactions.html:174
+#: templates/eos_tax/partials/bot-banned.html:42
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -1244,28 +1245,28 @@ msgstr "Elencato in Transazioni GM"
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:8
 #: templates/eos_tax/partials/progress.html:23
-#: templates/eos_tax/settings.html:239 views.py:882
+#: templates/eos_tax/settings.html:239 views.py:879
 msgid "Hours per day"
 msgstr "Ore al giorno"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:15
 #: templates/eos_tax/partials/progress.html:24
-#: templates/eos_tax/settings.html:254 views.py:883
+#: templates/eos_tax/settings.html:254 views.py:880
 msgid "Unbroken runs"
 msgstr "Serie ininterrotte"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:22
 #: templates/eos_tax/partials/progress.html:25
-#: templates/eos_tax/settings.html:271 views.py:884
+#: templates/eos_tax/settings.html:271 views.py:881
 msgid "Against the Corporation"
 msgstr "Al ritmo della Corporation"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:29
 #: templates/eos_tax/partials/progress.html:26
-#: templates/eos_tax/settings.html:289 views.py:885
+#: templates/eos_tax/settings.html:289 views.py:882
 msgid "Off the Corporation clock"
 msgstr "Fuori dall'orario della Corporation"
 
@@ -1316,28 +1317,28 @@ msgstr "Rilevato"
 msgid "Listed in"
 msgstr "Elencato in"
 
-#: templates/eos_tax/partials/bot-banned.html:61
+#: templates/eos_tax/partials/bot-banned.html:65
 msgid ""
 "Every character the lists or a GM X booking have shown has logged in since."
 msgstr ""
 "Ogni character mostrato dalle liste o da una transazione con GM X ha "
 "effettuato l'accesso da allora."
 
-#: templates/eos_tax/partials/bot-banned.html:66
+#: templates/eos_tax/partials/bot-banned.html:70
 #, python-format
 msgid "%(counter)s character on the four lists"
 msgid_plural "%(counter)s characters on the four lists"
 msgstr[0] "%(counter)s character nelle quattro liste"
 msgstr[1] "%(counter)s character nelle quattro liste"
 
-#: templates/eos_tax/partials/bot-banned.html:67
+#: templates/eos_tax/partials/bot-banned.html:71
 #, python-format
 msgid "%(counter)s character with a GM X booking"
 msgid_plural "%(counter)s characters with a GM X booking"
 msgstr[0] "%(counter)s character con una transazione con GM X"
 msgstr[1] "%(counter)s character con una transazione con GM X"
 
-#: templates/eos_tax/partials/bot-banned.html:68
+#: templates/eos_tax/partials/bot-banned.html:72
 #, python-format
 msgid "%(counter)s without a login since"
 msgid_plural "%(counter)s without a login since"
@@ -1466,7 +1467,7 @@ msgstr "Distanza"
 
 #: templates/eos_tax/partials/bot-clock.html:33
 #: templates/eos_tax/partials/bot-rhythm.html:33
-#: templates/eos_tax/tax-changes.html:73 views.py:362
+#: templates/eos_tax/tax-changes.html:73 views.py:361
 msgid "Payouts"
 msgstr "Pagamenti"
 
@@ -1803,12 +1804,12 @@ msgstr "Giorno medio (ore)"
 msgid "Contributed tax"
 msgstr "Tassa versata"
 
-#: templates/eos_tax/partials/bot-tabs.html:48 views.py:886
+#: templates/eos_tax/partials/bot-tabs.html:48 views.py:883
 msgid "Without current audit"
 msgstr "Senza audit aggiornato"
 
 #: templates/eos_tax/partials/bot-tabs.html:55
-#: templates/eos_tax/settings.html:307 views.py:887
+#: templates/eos_tax/settings.html:307 views.py:884
 msgid "Possibly banned"
 msgstr "Forse bannato"
 
@@ -1921,19 +1922,19 @@ msgstr "Nessuna voce del Journal"
 msgid "An earlier step failed"
 msgstr "Un passaggio precedente non è riuscito"
 
-#: templates/eos_tax/partials/recalculate-button.html:13
+#: templates/eos_tax/partials/recalculate-button.html:15
 msgid "Queued - the bar above shows how far it has got."
 msgstr "In coda: la barra in alto mostra l'avanzamento."
 
-#: templates/eos_tax/partials/recalculate-button.html:14
+#: templates/eos_tax/partials/recalculate-button.html:16
 msgid "Already being calculated."
 msgstr "Calcolo già in corso."
 
-#: templates/eos_tax/partials/recalculate-button.html:15
+#: templates/eos_tax/partials/recalculate-button.html:17
 msgid "Could not queue the calculation."
 msgstr "Impossibile mettere in coda il calcolo."
 
-#: templates/eos_tax/partials/recalculate-button.html:21
+#: templates/eos_tax/partials/recalculate-button.html:23
 #: templates/eos_tax/settings.html:170 templates/eos_tax/settings.html:209
 msgid "Recalculate"
 msgstr "Ricalcola"
@@ -2495,7 +2496,7 @@ msgstr "Cambiamento nella quota"
 msgid "On"
 msgstr "Il"
 
-#: templates/eos_tax/tax-changes.html:72 views.py:363
+#: templates/eos_tax/tax-changes.html:72 views.py:362
 msgid "Systems"
 msgstr "Sistemi"
 
@@ -2551,121 +2552,121 @@ msgstr "m"
 msgid "y"
 msgstr "a"
 
-#: views.py:138
+#: views.py:139
 #, python-format
 msgid "Taxes to pay: %(rate)s%%"
 msgstr "Tassa da pagare: %(rate)s%%"
 
-#: views.py:147
+#: views.py:148
 msgid "Corporation:"
 msgstr "Corporation:"
 
-#: views.py:148
+#: views.py:149
 msgid "Filter by corporation name"
 msgstr "Filtra per nome della Corporation"
 
-#: views.py:167 views.py:671 views.py:730
+#: views.py:168 views.py:668 views.py:727
 msgid "Loading…"
 msgstr "Caricamento…"
 
-#: views.py:168
+#: views.py:169
 msgid "No data for this selection."
 msgstr "Nessun dato per questa selezione."
 
-#: views.py:169
+#: views.py:170
 msgid "Could not load the statistics."
 msgstr "Impossibile caricare le statistiche."
 
-#: views.py:170
+#: views.py:171
 msgid "corporations"
 msgstr "Corporation"
 
-#: views.py:171
+#: views.py:172
 msgid "Other"
 msgstr "Altre"
 
-#: views.py:172
+#: views.py:173
 #, python-brace-format
 msgid "{shown} of {total} corporations drawn"
 msgstr "{shown} di {total} Corporation disegnate"
 
-#: views.py:173
+#: views.py:174
 #, python-brace-format
 msgid "{value} of the tax covered"
 msgstr "{value} della tassa coperta"
 
-#: views.py:174
+#: views.py:175
 #, python-brace-format
 msgid "{value} ISK income"
 msgstr "{value} ISK di reddito"
 
-#: views.py:175
+#: views.py:176
 #, python-brace-format
 msgid "{value} ISK tax"
 msgstr "{value} ISK di tassa"
 
-#: views.py:240 views.py:271
+#: views.py:241 views.py:272
 msgid "Search:"
 msgstr "Cerca:"
 
-#: views.py:241
+#: views.py:242
 msgid "Corporation name, or a rate such as 0 or 100"
 msgstr "Nome della corporation o un tasso come 0 o 100"
 
-#: views.py:272
+#: views.py:273
 msgid "Character, Corporation or Main"
 msgstr "Character, Corporation o Main"
 
-#: views.py:361
+#: views.py:360
 msgid "Share of the bounty in percent"
 msgstr "Quota della bounty in percentuale"
 
-#: views.py:404
+#: views.py:403
 msgid "Settings saved."
 msgstr "Impostazioni salvate."
 
-#: views.py:452
+#: views.py:451
 msgid "Calculating…"
 msgstr "Calcolo in corso…"
 
-#: views.py:453
+#: views.py:452
 msgid "Could not recalculate this month."
 msgstr "Impossibile ricalcolare questo mese."
 
-#: views.py:672 views.py:731
+#: views.py:669 views.py:728
 msgid "Could not load this view."
 msgstr "Impossibile caricare questa vista."
 
-#: views.py:786
+#: views.py:783
 #, python-format
 msgid "%(name)s is not one of your characters."
 msgstr "%(name)s non è uno dei tuoi character."
 
-#: views.py:794 views.py:825
+#: views.py:791 views.py:822
 #, python-format
 msgid "Windows now open in the EVE client of %(name)s."
 msgstr "Le finestre ora si aprono nel client di EVE di %(name)s."
 
-#: views.py:809
+#: views.py:806
 msgid "No in-game character chosen."
 msgstr "Nessun character in gioco scelto."
 
-#: views.py:838
+#: views.py:835
 msgid "Choose your in-game character above first."
 msgstr "Scegli prima qui sopra il tuo character in gioco."
 
-#: views.py:846
+#: views.py:843
 #, python-format
 msgid "%(name)s has no token for in-game windows any more - add it again."
 msgstr ""
 "%(name)s non ha più un token per le finestre in gioco - aggiungilo di nuovo."
 
-#: views.py:860
+#: views.py:857
 #, python-format
 msgid "The window could not be opened. Is %(name)s logged in to EVE?"
 msgstr "Impossibile aprire la finestra. %(name)s è connesso a EVE?"
 
-#: views.py:865
+#: views.py:862
 #, python-format
 msgid "Opened in the EVE client of %(name)s."
 msgstr "Aperto nel client di EVE di %(name)s."

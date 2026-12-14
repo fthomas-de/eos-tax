@@ -7,14 +7,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eos_tax\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 14:42+0000\n"
+"POT-Creation-Date: 2026-12-14 11:08+0000\n"
 "Language: ko-KR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: auth_hooks.py:19 templates/eos_tax/base.html:5
+#: auth_hooks.py:18 templates/eos_tax/base.html:5
 #: templates/eos_tax/base.html:61
 msgid "Alliance PvE Tax"
 msgstr "Alliance PvE Tax"
@@ -600,26 +600,26 @@ msgstr ""
 msgid "Overview"
 msgstr "개요"
 
-#: templates/eos_tax/base.html:17 views.py:159
+#: templates/eos_tax/base.html:17 views.py:160
 msgid "Statistics"
 msgstr "통계"
 
-#: templates/eos_tax/base.html:24 views.py:704
+#: templates/eos_tax/base.html:24 views.py:701
 msgid "Bots"
 msgstr "봇"
 
-#: templates/eos_tax/base.html:30 views.py:233
+#: templates/eos_tax/base.html:30 views.py:234
 msgid "Corp Tax Changes"
 msgstr "Corp Tax Changes"
 
 #: templates/eos_tax/base.html:37
 #: templates/eos_tax/partials/bot-gm-detail.html:6
 #: templates/eos_tax/partials/bot-tabs.html:38
-#: templates/eos_tax/partials/progress.html:16 views.py:265
+#: templates/eos_tax/partials/progress.html:16 views.py:266
 msgid "GM Transactions"
 msgstr "GM 거래"
 
-#: templates/eos_tax/base.html:43 views.py:439
+#: templates/eos_tax/base.html:43 views.py:438
 msgid "Settings"
 msgstr "설정"
 
@@ -954,6 +954,7 @@ msgid "Description"
 msgstr "설명"
 
 #: templates/eos_tax/gm-transactions.html:174
+#: templates/eos_tax/partials/bot-banned.html:42
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -1190,28 +1191,28 @@ msgstr "GM 거래 페이지에 표시됨"
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:8
 #: templates/eos_tax/partials/progress.html:23
-#: templates/eos_tax/settings.html:239 views.py:882
+#: templates/eos_tax/settings.html:239 views.py:879
 msgid "Hours per day"
 msgstr "하루 시간 수"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:15
 #: templates/eos_tax/partials/progress.html:24
-#: templates/eos_tax/settings.html:254 views.py:883
+#: templates/eos_tax/settings.html:254 views.py:880
 msgid "Unbroken runs"
 msgstr "끊김 없는 연속 기록"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:22
 #: templates/eos_tax/partials/progress.html:25
-#: templates/eos_tax/settings.html:271 views.py:884
+#: templates/eos_tax/settings.html:271 views.py:881
 msgid "Against the Corporation"
 msgstr "Corporation 리듬에 맞춰"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:29
 #: templates/eos_tax/partials/progress.html:26
-#: templates/eos_tax/settings.html:289 views.py:885
+#: templates/eos_tax/settings.html:289 views.py:882
 msgid "Off the Corporation clock"
 msgstr "Corporation 시계 밖에서"
 
@@ -1259,25 +1260,25 @@ msgstr "발견"
 msgid "Listed in"
 msgstr "표시된 달"
 
-#: templates/eos_tax/partials/bot-banned.html:61
+#: templates/eos_tax/partials/bot-banned.html:65
 msgid ""
 "Every character the lists or a GM X booking have shown has logged in since."
 msgstr ""
 "목록 또는 GM X와의 거래로 표시된 모든 character가 그 이후 로그인했습니다."
 
-#: templates/eos_tax/partials/bot-banned.html:66
+#: templates/eos_tax/partials/bot-banned.html:70
 #, python-format
 msgid "%(counter)s character on the four lists"
 msgid_plural "%(counter)s characters on the four lists"
 msgstr[0] "네 목록의 character %(counter)s명"
 
-#: templates/eos_tax/partials/bot-banned.html:67
+#: templates/eos_tax/partials/bot-banned.html:71
 #, python-format
 msgid "%(counter)s character with a GM X booking"
 msgid_plural "%(counter)s characters with a GM X booking"
 msgstr[0] "GM X와의 거래가 있는 character %(counter)s명"
 
-#: templates/eos_tax/partials/bot-banned.html:68
+#: templates/eos_tax/partials/bot-banned.html:72
 #, python-format
 msgid "%(counter)s without a login since"
 msgid_plural "%(counter)s without a login since"
@@ -1395,7 +1396,7 @@ msgstr "차이"
 
 #: templates/eos_tax/partials/bot-clock.html:33
 #: templates/eos_tax/partials/bot-rhythm.html:33
-#: templates/eos_tax/tax-changes.html:73 views.py:362
+#: templates/eos_tax/tax-changes.html:73 views.py:361
 msgid "Payouts"
 msgstr "지급"
 
@@ -1715,12 +1716,12 @@ msgstr "하루 평균 (시간)"
 msgid "Contributed tax"
 msgstr "기여한 세금"
 
-#: templates/eos_tax/partials/bot-tabs.html:48 views.py:886
+#: templates/eos_tax/partials/bot-tabs.html:48 views.py:883
 msgid "Without current audit"
 msgstr "최신 감사 없음"
 
 #: templates/eos_tax/partials/bot-tabs.html:55
-#: templates/eos_tax/settings.html:307 views.py:887
+#: templates/eos_tax/settings.html:307 views.py:884
 msgid "Possibly banned"
 msgstr "밴 가능성"
 
@@ -1833,19 +1834,19 @@ msgstr "journal 항목 없음"
 msgid "An earlier step failed"
 msgstr "이전 단계가 실패했습니다"
 
-#: templates/eos_tax/partials/recalculate-button.html:13
+#: templates/eos_tax/partials/recalculate-button.html:15
 msgid "Queued - the bar above shows how far it has got."
 msgstr "대기열에 추가됨 - 위의 막대에 진행 상황이 표시됩니다."
 
-#: templates/eos_tax/partials/recalculate-button.html:14
+#: templates/eos_tax/partials/recalculate-button.html:16
 msgid "Already being calculated."
 msgstr "이미 계산 중입니다."
 
-#: templates/eos_tax/partials/recalculate-button.html:15
+#: templates/eos_tax/partials/recalculate-button.html:17
 msgid "Could not queue the calculation."
 msgstr "계산을 대기열에 추가할 수 없습니다."
 
-#: templates/eos_tax/partials/recalculate-button.html:21
+#: templates/eos_tax/partials/recalculate-button.html:23
 #: templates/eos_tax/settings.html:170 templates/eos_tax/settings.html:209
 msgid "Recalculate"
 msgstr "다시 계산"
@@ -2366,7 +2367,7 @@ msgstr "비율의 변화"
 msgid "On"
 msgstr "일자"
 
-#: templates/eos_tax/tax-changes.html:72 views.py:363
+#: templates/eos_tax/tax-changes.html:72 views.py:362
 msgid "Systems"
 msgstr "시스템"
 
@@ -2418,120 +2419,120 @@ msgstr "개월"
 msgid "y"
 msgstr "년"
 
-#: views.py:138
+#: views.py:139
 #, python-format
 msgid "Taxes to pay: %(rate)s%%"
 msgstr "납부할 세금: %(rate)s%%"
 
-#: views.py:147
+#: views.py:148
 msgid "Corporation:"
 msgstr "Corporation:"
 
-#: views.py:148
+#: views.py:149
 msgid "Filter by corporation name"
 msgstr "Corporation 이름으로 거르기"
 
-#: views.py:167 views.py:671 views.py:730
+#: views.py:168 views.py:668 views.py:727
 msgid "Loading…"
 msgstr "불러오는 중…"
 
-#: views.py:168
+#: views.py:169
 msgid "No data for this selection."
 msgstr "이 선택에 해당하는 데이터가 없습니다."
 
-#: views.py:169
+#: views.py:170
 msgid "Could not load the statistics."
 msgstr "통계를 불러오지 못했습니다."
 
-#: views.py:170
+#: views.py:171
 msgid "corporations"
 msgstr "Corporation"
 
-#: views.py:171
+#: views.py:172
 msgid "Other"
 msgstr "기타"
 
-#: views.py:172
+#: views.py:173
 #, python-brace-format
 msgid "{shown} of {total} corporations drawn"
 msgstr "{total}개 중 {shown}개 Corporation 표시"
 
-#: views.py:173
+#: views.py:174
 #, python-brace-format
 msgid "{value} of the tax covered"
 msgstr "전체 세금 중 {value} 차지"
 
-#: views.py:174
+#: views.py:175
 #, python-brace-format
 msgid "{value} ISK income"
 msgstr "수입 {value} ISK"
 
-#: views.py:175
+#: views.py:176
 #, python-brace-format
 msgid "{value} ISK tax"
 msgstr "세금 {value} ISK"
 
-#: views.py:240 views.py:271
+#: views.py:241 views.py:272
 msgid "Search:"
 msgstr "검색:"
 
-#: views.py:241
+#: views.py:242
 msgid "Corporation name, or a rate such as 0 or 100"
 msgstr "Corporation 이름 또는 0, 100 같은 비율"
 
-#: views.py:272
+#: views.py:273
 msgid "Character, Corporation or Main"
 msgstr "Character, Corporation 또는 Main"
 
-#: views.py:361
+#: views.py:360
 msgid "Share of the bounty in percent"
 msgstr "bounty 대비 비율(퍼센트)"
 
-#: views.py:404
+#: views.py:403
 msgid "Settings saved."
 msgstr "설정을 저장했습니다."
 
-#: views.py:452
+#: views.py:451
 msgid "Calculating…"
 msgstr "계산 중…"
 
-#: views.py:453
+#: views.py:452
 msgid "Could not recalculate this month."
 msgstr "이번 달을 다시 계산할 수 없습니다."
 
-#: views.py:672 views.py:731
+#: views.py:669 views.py:728
 msgid "Could not load this view."
 msgstr "이 화면을 불러오지 못했습니다."
 
-#: views.py:786
+#: views.py:783
 #, python-format
 msgid "%(name)s is not one of your characters."
 msgstr "%(name)s은(는) 내 character가 아닙니다."
 
-#: views.py:794 views.py:825
+#: views.py:791 views.py:822
 #, python-format
 msgid "Windows now open in the EVE client of %(name)s."
 msgstr "이제 %(name)s의 EVE 클라이언트에서 창이 열립니다."
 
-#: views.py:809
+#: views.py:806
 msgid "No in-game character chosen."
 msgstr "선택한 게임 내 character가 없습니다."
 
-#: views.py:838
+#: views.py:835
 msgid "Choose your in-game character above first."
 msgstr "먼저 위에서 게임 내 character를 선택하세요."
 
-#: views.py:846
+#: views.py:843
 #, python-format
 msgid "%(name)s has no token for in-game windows any more - add it again."
 msgstr "%(name)s에 게임 내 창용 토큰이 더 이상 없습니다 - 다시 추가하세요."
 
-#: views.py:860
+#: views.py:857
 #, python-format
 msgid "The window could not be opened. Is %(name)s logged in to EVE?"
 msgstr "창을 열 수 없습니다. %(name)s이(가) EVE에 로그인되어 있습니까?"
 
-#: views.py:865
+#: views.py:862
 #, python-format
 msgid "Opened in the EVE client of %(name)s."
 msgstr "%(name)s의 EVE 클라이언트에서 열었습니다."

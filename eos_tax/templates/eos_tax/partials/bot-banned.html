@@ -36,7 +36,11 @@
                     {% for row in group.characters %}
                     <tr{% if row.character_id in gm_listed %} class="table-danger" title="{% translate 'Listed on GM Transactions' %}"{% endif %}>
                         {% include "eos_tax/partials/bot-character-cells.html" %}
-                        <td class="text-nowrap" data-order="{{ row.last_login|date:'c' }}">{{ row.last_login|date:"Y-m-d" }}</td>
+                        {# the date, and the days since in brackets - sorted by the moment itself #}
+                        <td class="text-nowrap" data-order="{{ row.last_login|date:'c' }}">
+                            {{ row.last_login|date:"Y-m-d" }}
+                            ({% blocktranslate count days=row.login_days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %})
+                        </td>
                         <td class="text-nowrap" data-order="{{ row.found }}">{{ row.found }}</td>
                         {# the newest month sorts; each opens the bots page of its month #}
                         <td data-order="{{ row.months.0 }}">

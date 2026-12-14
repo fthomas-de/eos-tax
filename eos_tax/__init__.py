@@ -1,5 +1,5 @@
 default_app_config = "eos_tax.apps.EosTaxConfig"
 
-__version__ = "0.4.31"
+__version__ = "0.4.32"
 VERSION = __version__
  

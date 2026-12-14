@@ -326,6 +326,7 @@ class TestBannedTab(EosTaxTestCase):
         self.assertContains(response, f'<td class="text-nowrap" data-order="{self.month}">')
         last_login = (django_timezone.now() - timedelta(days=45)).date()
         self.assertContains(response, last_login.isoformat())
+        self.assertContains(response, "(45 days)")
 
     def test_should_read_the_days_from_the_settings(self):
         config = TaxConfiguration.get_solo()

@@ -7,14 +7,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eos_tax\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 14:42+0000\n"
+"POT-Creation-Date: 2026-12-14 11:08+0000\n"
 "Language: zh-Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: auth_hooks.py:19 templates/eos_tax/base.html:5
+#: auth_hooks.py:18 templates/eos_tax/base.html:5
 #: templates/eos_tax/base.html:61
 msgid "Alliance PvE Tax"
 msgstr "Alliance PvE Tax"
@@ -578,26 +578,26 @@ msgstr ""
 msgid "Overview"
 msgstr "概览"
 
-#: templates/eos_tax/base.html:17 views.py:159
+#: templates/eos_tax/base.html:17 views.py:160
 msgid "Statistics"
 msgstr "统计"
 
-#: templates/eos_tax/base.html:24 views.py:704
+#: templates/eos_tax/base.html:24 views.py:701
 msgid "Bots"
 msgstr "机器人"
 
-#: templates/eos_tax/base.html:30 views.py:233
+#: templates/eos_tax/base.html:30 views.py:234
 msgid "Corp Tax Changes"
 msgstr "Corporation 税率变动"
 
 #: templates/eos_tax/base.html:37
 #: templates/eos_tax/partials/bot-gm-detail.html:6
 #: templates/eos_tax/partials/bot-tabs.html:38
-#: templates/eos_tax/partials/progress.html:16 views.py:265
+#: templates/eos_tax/partials/progress.html:16 views.py:266
 msgid "GM Transactions"
 msgstr "GM 交易"
 
-#: templates/eos_tax/base.html:43 views.py:439
+#: templates/eos_tax/base.html:43 views.py:438
 msgid "Settings"
 msgstr "设置"
 
@@ -928,6 +928,7 @@ msgid "Description"
 msgstr "描述"
 
 #: templates/eos_tax/gm-transactions.html:174
+#: templates/eos_tax/partials/bot-banned.html:42
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -1161,28 +1162,28 @@ msgstr "列于 GM 交易"
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:8
 #: templates/eos_tax/partials/progress.html:23
-#: templates/eos_tax/settings.html:239 views.py:882
+#: templates/eos_tax/settings.html:239 views.py:879
 msgid "Hours per day"
 msgstr "每天小时数"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:15
 #: templates/eos_tax/partials/progress.html:24
-#: templates/eos_tax/settings.html:254 views.py:883
+#: templates/eos_tax/settings.html:254 views.py:880
 msgid "Unbroken runs"
 msgstr "不间断连续段"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:22
 #: templates/eos_tax/partials/progress.html:25
-#: templates/eos_tax/settings.html:271 views.py:884
+#: templates/eos_tax/settings.html:271 views.py:881
 msgid "Against the Corporation"
 msgstr "与 Corporation 对比"
 
 #: templates/eos_tax/partials/bot-audit.html:49
 #: templates/eos_tax/partials/bot-tabs.html:29
 #: templates/eos_tax/partials/progress.html:26
-#: templates/eos_tax/settings.html:289 views.py:885
+#: templates/eos_tax/settings.html:289 views.py:882
 msgid "Off the Corporation clock"
 msgstr "偏离 Corporation 作息"
 
@@ -1230,24 +1231,24 @@ msgstr "发现于"
 msgid "Listed in"
 msgstr "列出月份"
 
-#: templates/eos_tax/partials/bot-banned.html:61
+#: templates/eos_tax/partials/bot-banned.html:65
 msgid ""
 "Every character the lists or a GM X booking have shown has logged in since."
 msgstr "列表中出现过或有与 GM X 交易的每个 Character 此后都登录过。"
 
-#: templates/eos_tax/partials/bot-banned.html:66
+#: templates/eos_tax/partials/bot-banned.html:70
 #, python-format
 msgid "%(counter)s character on the four lists"
 msgid_plural "%(counter)s characters on the four lists"
 msgstr[0] "四个列表上的 %(counter)s 个 Character"
 
-#: templates/eos_tax/partials/bot-banned.html:67
+#: templates/eos_tax/partials/bot-banned.html:71
 #, python-format
 msgid "%(counter)s character with a GM X booking"
 msgid_plural "%(counter)s characters with a GM X booking"
 msgstr[0] "%(counter)s 个有与 GM X 交易的 Character"
 
-#: templates/eos_tax/partials/bot-banned.html:68
+#: templates/eos_tax/partials/bot-banned.html:72
 #, python-format
 msgid "%(counter)s without a login since"
 msgid_plural "%(counter)s without a login since"
@@ -1362,7 +1363,7 @@ msgstr "相差"
 
 #: templates/eos_tax/partials/bot-clock.html:33
 #: templates/eos_tax/partials/bot-rhythm.html:33
-#: templates/eos_tax/tax-changes.html:73 views.py:362
+#: templates/eos_tax/tax-changes.html:73 views.py:361
 msgid "Payouts"
 msgstr "发放次数"
 
@@ -1676,12 +1677,12 @@ msgstr "平均每天（小时）"
 msgid "Contributed tax"
 msgstr "贡献的税款"
 
-#: templates/eos_tax/partials/bot-tabs.html:48 views.py:886
+#: templates/eos_tax/partials/bot-tabs.html:48 views.py:883
 msgid "Without current audit"
 msgstr "无当前有效审计"
 
 #: templates/eos_tax/partials/bot-tabs.html:55
-#: templates/eos_tax/settings.html:307 views.py:887
+#: templates/eos_tax/settings.html:307 views.py:884
 msgid "Possibly banned"
 msgstr "可能已被封禁"
 
@@ -1794,19 +1795,19 @@ msgstr "没有流水记录"
 msgid "An earlier step failed"
 msgstr "之前的步骤失败"
 
-#: templates/eos_tax/partials/recalculate-button.html:13
+#: templates/eos_tax/partials/recalculate-button.html:15
 msgid "Queued - the bar above shows how far it has got."
 msgstr "已加入队列——上方进度条显示进展。"
 
-#: templates/eos_tax/partials/recalculate-button.html:14
+#: templates/eos_tax/partials/recalculate-button.html:16
 msgid "Already being calculated."
 msgstr "已在计算中。"
 
-#: templates/eos_tax/partials/recalculate-button.html:15
+#: templates/eos_tax/partials/recalculate-button.html:17
 msgid "Could not queue the calculation."
 msgstr "无法将计算加入队列。"
 
-#: templates/eos_tax/partials/recalculate-button.html:21
+#: templates/eos_tax/partials/recalculate-button.html:23
 #: templates/eos_tax/settings.html:170 templates/eos_tax/settings.html:209
 msgid "Recalculate"
 msgstr "重新计算"
@@ -2311,7 +2312,7 @@ msgstr "份额变动"
 msgid "On"
 msgstr "日期"
 
-#: templates/eos_tax/tax-changes.html:72 views.py:363
+#: templates/eos_tax/tax-changes.html:72 views.py:362
 msgid "Systems"
 msgstr "星系"
 
@@ -2363,120 +2364,120 @@ msgstr "个月"
 msgid "y"
 msgstr "年"
 
-#: views.py:138
+#: views.py:139
 #, python-format
 msgid "Taxes to pay: %(rate)s%%"
 msgstr "应缴税款：%(rate)s%%"
 
-#: views.py:147
+#: views.py:148
 msgid "Corporation:"
 msgstr "Corporation："
 
-#: views.py:148
+#: views.py:149
 msgid "Filter by corporation name"
 msgstr "按 Corporation 名称筛选"
 
-#: views.py:167 views.py:671 views.py:730
+#: views.py:168 views.py:668 views.py:727
 msgid "Loading…"
 msgstr "加载中…"
 
-#: views.py:168
+#: views.py:169
 msgid "No data for this selection."
 msgstr "此选择没有数据。"
 
-#: views.py:169
+#: views.py:170
 msgid "Could not load the statistics."
 msgstr "无法加载统计数据。"
 
-#: views.py:170
+#: views.py:171
 msgid "corporations"
 msgstr "Corporation"
 
-#: views.py:171
+#: views.py:172
 msgid "Other"
 msgstr "其他"
 
-#: views.py:172
+#: views.py:173
 #, python-brace-format
 msgid "{shown} of {total} corporations drawn"
 msgstr "已绘制 {total} 个 Corporation 中的 {shown} 个"
 
-#: views.py:173
+#: views.py:174
 #, python-brace-format
 msgid "{value} of the tax covered"
 msgstr "占税款的 {value}"
 
-#: views.py:174
+#: views.py:175
 #, python-brace-format
 msgid "{value} ISK income"
 msgstr "{value} ISK 收入"
 
-#: views.py:175
+#: views.py:176
 #, python-brace-format
 msgid "{value} ISK tax"
 msgstr "{value} ISK 税款"
 
-#: views.py:240 views.py:271
+#: views.py:241 views.py:272
 msgid "Search:"
 msgstr "搜索："
 
-#: views.py:241
+#: views.py:242
 msgid "Corporation name, or a rate such as 0 or 100"
 msgstr "Corporation 名称，或税率，如 0 或 100"
 
-#: views.py:272
+#: views.py:273
 msgid "Character, Corporation or Main"
 msgstr "Character、Corporation 或 Main"
 
-#: views.py:361
+#: views.py:360
 msgid "Share of the bounty in percent"
 msgstr "bounty 份额百分比"
 
-#: views.py:404
+#: views.py:403
 msgid "Settings saved."
 msgstr "设置已保存。"
 
-#: views.py:452
+#: views.py:451
 msgid "Calculating…"
 msgstr "计算中…"
 
-#: views.py:453
+#: views.py:452
 msgid "Could not recalculate this month."
 msgstr "无法重新计算此月份。"
 
-#: views.py:672 views.py:731
+#: views.py:669 views.py:728
 msgid "Could not load this view."
 msgstr "无法加载此视图。"
 
-#: views.py:786
+#: views.py:783
 #, python-format
 msgid "%(name)s is not one of your characters."
 msgstr "%(name)s 不是你的 Character。"
 
-#: views.py:794 views.py:825
+#: views.py:791 views.py:822
 #, python-format
 msgid "Windows now open in the EVE client of %(name)s."
 msgstr "现在会在 %(name)s 的 EVE 客户端中打开窗口。"
 
-#: views.py:809
+#: views.py:806
 msgid "No in-game character chosen."
 msgstr "未选择游戏内 Character。"
 
-#: views.py:838
+#: views.py:835
 msgid "Choose your in-game character above first."
 msgstr "请先在上方选择你的游戏内 Character。"
 
-#: views.py:846
+#: views.py:843
 #, python-format
 msgid "%(name)s has no token for in-game windows any more - add it again."
 msgstr "%(name)s 已没有用于游戏内窗口的 token——请重新添加。"
 
-#: views.py:860
+#: views.py:857
 #, python-format
 msgid "The window could not be opened. Is %(name)s logged in to EVE?"
 msgstr "无法打开窗口。%(name)s 是否已登录 EVE？"
 
-#: views.py:865
+#: views.py:862
 #, python-format
 msgid "Opened in the EVE client of %(name)s."
 msgstr "已在 %(name)s 的 EVE 客户端中打开。"
