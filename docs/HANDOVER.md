@@ -11,13 +11,12 @@ one section), not at session start.
 
 ## State
 
-- Version: `0.4.31`, 2026-11-26 (403 for missing permissions, read API
-  `eos_tax.api`).
-- Not deployed yet: 0.4.31 - no migration, no static file, no Celery
-  change; restart the web workers. Deploy it before an eos-auth-monitor
-  version that imports `eos_tax.api`. The user updates the eos apps in
+- Version: `0.4.32`, 2026-12-14 (Possibly banned shows the days since
+  the last login).
+- Not deployed yet: 0.4.32 - no migration, no static file, no Celery
+  change; restart the web workers. The user updates the eos apps in
   production directly after a push.
-- 879 tests (864 without the `translations` tag), green at the 0.4.31
+- 879 tests (864 without the `translations` tag), green at the 0.4.32
   commit. All seven catalogues complete.
 - What the app does today: it calculates each Corporation's monthly PvE tax
   for the configured alliances from the wallet journals corptools collects,
@@ -46,7 +45,7 @@ Bots tabs:
 | Against the Corporation | share of income inside the Corporation's busy hours |
 | Off the Corporation clock | distance between the two middles of the day |
 | Without current audit | characters on the four lists without a current corptools audit |
-| Possibly banned | listed (or GM X) characters whose last login is past `possibly_banned_min_days` |
+| Possibly banned | listed (or GM X) characters whose last login is past `possibly_banned_min_days`; the login with the days since, as on GM Transactions |
 
 The page reads, the jobs compute: `bots`, `bot_signal` and GM Transactions
 render stored lists (`BotReport`, `GmReport`) for the current fingerprint,
